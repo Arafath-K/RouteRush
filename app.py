@@ -167,7 +167,7 @@ def register():
             )
             flash("Account created successfully! Please log in.", "success")
             return redirect(url_for("login"))
-        except sqlite3.IntegrityError:
+        except psycopg2.IntegrityError:
             flash("Username or email already exists.", "danger")
 
     return render_template("register.html")
@@ -208,7 +208,7 @@ def api_register():
             (username, email, generate_password_hash(password), full_name, phone),
         )
         return jsonify({"status": "success", "message": "Account created successfully!"})
-    except sqlite3.IntegrityError:
+    except psycopg2.IntegrityError:
         return jsonify({"status": "error", "message": "Username or email already exists"}), 400
 
 
@@ -515,7 +515,7 @@ def admin_delete_bus(bus_id):
 
 def _get_all_cities():
     rows = query_db("SELECT DISTINCT from_city FROM buses UNION SELECT DISTINCT to_city FROM buses")
-    return sorted(set(r[0] for r in rows))
+    return sorted(set(r['from_city'] for r in rows))
 
 
 # ── Startup ──────────────────────────────────────────────────────────────────

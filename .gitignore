@@ -1,0 +1,24 @@
+# Environment variables (never commit secrets!)
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+*.egg-info/
+dist/
+build/
+
+# SQLite local database (not needed since we use Supabase)
+*.db
+
+# Debug/temp files
+region_out*.txt
+
+# IDE
+.idea/
+.vscode/
