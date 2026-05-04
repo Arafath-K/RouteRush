@@ -274,10 +274,10 @@ def api_search():
             "departure_time": b["departure_time"],
             "arrival_time":   b["arrival_time"],
             "duration":       b["duration"],
-            "price":          b["price"],
+            "price":          float(b["price"]),
             "total_seats":    b["total_seats"],
             "available_seats": available,
-            "rating":         b["rating"],
+            "rating":         float(b["rating"]) if b["rating"] else 0.0,
             "amenities":      b["amenities"].split(",") if b["amenities"] else [],
         })
 
@@ -342,7 +342,7 @@ def payment():
     bus_id = session.get("current_bus_id")
     bus = query_db("SELECT * FROM buses WHERE id = %s", (bus_id,), one=True)
     selected_seats = session.get("selected_seats", [])
-    total = bus["price"] * len(selected_seats) if bus else 0
+    total = float(bus["price"]) * len(selected_seats) if bus else 0
     return render_template(
         "payment.html", bus=bus,
         selected_seats=selected_seats,
@@ -370,7 +370,7 @@ def api_payment():
         return jsonify({"status": "error", "message": "Bus not found"}), 400
 
     selected_seats = [p["seat"] for p in passengers]
-    total_amount   = bus["price"] * len(passengers)
+    total_amount   = float(bus["price"]) * len(passengers)
     booking_id     = "RR" + uuid.uuid4().hex[:8].upper()
     transaction_id = "TXN" + uuid.uuid4().hex[:10].upper()
 
